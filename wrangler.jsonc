@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "plan",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "planning-db",
+      "database_id": "1088c7e0-bbe4-41dc-bf2a-3eb773cf8c62",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
