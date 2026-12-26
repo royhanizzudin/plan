@@ -1,4 +1,3 @@
-// untuk jadwal bulanan, detail tanggal, toggle status selesai, serta penyembunyian notes saat mode publik
 export interface ScheduleDateItem {
   id: string;
   schedule_id: string;
@@ -55,11 +54,13 @@ function generateId(prefix: string): string {
   return `${prefix}_${crypto.randomUUID().replace(/-/g, '')}`;
 }
 
+type ScheduleDateMap = Map<string, ScheduleDateItem[]>;
+
 async function fetchDatesForSchedules(
   db: D1Database,
   scheduleIds: string[]
-): Promise> {
-  const map = new Map<string, ScheduleDateItem[]>();
+): Promise<ScheduleDateMap> {
+  const map: ScheduleDateMap = new Map();
   if (scheduleIds.length === 0) return map;
 
   const placeholders = scheduleIds.map(() => '?').join(', ');
