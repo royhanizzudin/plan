@@ -1,3 +1,4 @@
+// untuk jadwal bulanan, detail tanggal, toggle status selesai, serta penyembunyian notes saat mode publik
 export interface ScheduleDateItem {
   id: string;
   schedule_id: string;
